@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — ANP Chimiques</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <div class="auth-page">
+    <div class="auth-box">
+      <div class="auth-logo">ANP CHIMIQUES</div>
+      <div class="auth-sub">Create your account</div>
+
+      <div id="msg" class="msg"></div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" placeholder="Your name" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="company">Company Name</label>
+          <input type="text" id="company" placeholder="Your company" autocomplete="organization" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@company.com" autocomplete="email" />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number <span style="color:var(--muted); font-weight:400;">(optional)</span></label>
+        <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Min. 6 characters" autocomplete="new-password" />
+      </div>
+
+      <button class="btn btn-primary" id="signup-btn" style="width:100%; margin-top:0.5rem;">
+        Create Account
+      </button>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <div class="auth-switch">
+        Already have an account?
+        <a href="/pages/login.html">Log in</a>
+      </div>
+
+      <div style="margin-top:1.5rem; text-align:center;">
+        <a href="/index.html" style="font-size:0.8rem; color:var(--muted);">← Back to site</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { supabase, getUser } from '/js/supabase.js';
+
+    // If already logged in, redirect
+    getUser().then(user => {
+      if (user) window.location.href = '/index.html';
+    });
+
+    const btn = document.getElementById('signup-btn');
+    const msg = document.getElementById('msg');
+
+    function showMsg(text, type) {
+      msg.textContent = text;
+      msg.className = `msg ${type}`;
+    }
+
+    btn.addEventListener('click', async () => {
+      const fullname = document.getElementById('fullname').value.trim();
+      const company  = document.getElementById('company').value.trim();
+      const email    = document.getElementById('email').value.trim();
+      const phone    = document.getElementById('phone').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!fullname || !company || !email || !password) {
+        showMsg('Please fill in all required fields.', 'error'); return;
+      }
+      if (password.length < 6) {
+        showMsg('Password must be at least 6 characters.', 'error'); return;
+      }
+
+      btn.textContent = 'Creating account…';
+      btn.disabled = true;
+
+      // Sign up with Supabase Auth
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: fullname, company_name: company } }
+      });
+
+      if (error) {
+        showMsg(error.message || 'Signup failed. Please try again.', 'error');
+        btn.textContent = 'Create Account';
+        btn.disabled = false;
+        return;
+      }
+
+      // Also write profile row to members table
+      if (data.user) {
+        await supabase.from('members').insert({
+          user_id:      data.user.id,
+          full_name:    fullname,
+          company_name: company,
+          email,
+          phone:        phone || null,
+        });
+      }
+
+      showMsg('Account created! Redirecting to products…', 'success');
+      setTimeout(() => window.location.href = '/pages/products.html', 1000);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+</body>
+</html>

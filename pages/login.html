@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — ANP Chimiques</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <div class="auth-page">
+    <div class="auth-box">
+      <div class="auth-logo">ANP CHIMIQUES</div>
+      <div class="auth-sub">Chemical Solutions for Mineral Operations</div>
+
+      <div id="msg" class="msg"></div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@company.com" autocomplete="email" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+
+      <button class="btn btn-primary" id="login-btn" style="width:100%; margin-top:0.5rem;">
+        Log In
+      </button>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <div class="auth-switch">
+        Don't have an account?
+        <a href="/pages/signup.html">Sign up</a>
+      </div>
+
+      <div style="margin-top:1.5rem; text-align:center;">
+        <a href="/index.html" style="font-size:0.8rem; color:var(--muted);">← Back to site</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { supabase, getUser } from '/js/supabase.js';
+
+    // If already logged in, redirect home
+    getUser().then(user => {
+      if (user) window.location.href = '/index.html';
+    });
+
+    const btn  = document.getElementById('login-btn');
+    const msg  = document.getElementById('msg');
+
+    function showMsg(text, type) {
+      msg.textContent = text;
+      msg.className = `msg ${type}`;
+    }
+
+    btn.addEventListener('click', async () => {
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!email || !password) {
+        showMsg('Please enter your email and password.', 'error'); return;
+      }
+
+      btn.textContent = 'Logging in…';
+      btn.disabled = true;
+
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+      if (error) {
+        showMsg(error.message || 'Login failed. Please check your credentials.', 'error');
+        btn.textContent = 'Log In';
+        btn.disabled = false;
+      } else {
+        showMsg('Login successful! Redirecting…', 'success');
+        setTimeout(() => window.location.href = '/pages/products.html', 800);
+      }
+    });
+
+    // Allow Enter key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+</body>
+</html>

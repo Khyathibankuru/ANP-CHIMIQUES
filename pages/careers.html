@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers — ANP Chimiques</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="/index.html" class="navbar-brand">
+      ANP <span style="color:var(--teal)">CHIMIQUES</span>
+    </a>
+    <ul class="navbar-links" id="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/products.html">Products</a></li>
+      <li><a href="/pages/gallery.html">Gallery</a></li>
+      <li><a href="/pages/careers.html" class="active">Careers</a></li>
+      <li><a href="/pages/contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar-auth" id="nav-auth">
+      <span id="nav-user" style="font-size:0.8rem;color:var(--muted);display:none;"></span>
+      <a href="/pages/login.html"  id="nav-login"  class="btn btn-outline">Login</a>
+      <a href="/pages/signup.html" id="nav-signup" class="btn btn-primary">Sign Up</a>
+      <button id="nav-logout" class="btn btn-outline" style="display:none;">Logout</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="page-hero-inner">
+        <div class="section-label">Join the Team</div>
+        <h1>CAREERS</h1>
+        <p>Work with specialists in process chemistry for mineral operations.</p>
+      </div>
+    </div>
+
+    <section class="section">
+
+      <!-- What we look for -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:3rem;">
+        <div style="background:var(--panel); border:1px solid var(--border); padding:2rem; position:relative; overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),transparent);"></div>
+          <div class="section-label" style="margin-bottom:0.5rem;">Expertise We Value</div>
+          <ul style="list-style:none; font-size:0.88rem; color:var(--muted); line-height:2.2;">
+            <li style="border-bottom:1px solid var(--border); padding-bottom:0.5rem;">Process &amp; Chemical Engineering</li>
+            <li style="border-bottom:1px solid var(--border); padding:0.5rem 0;">Field Technical Services</li>
+            <li style="border-bottom:1px solid var(--border); padding:0.5rem 0;">Water Treatment Operations</li>
+            <li style="border-bottom:1px solid var(--border); padding:0.5rem 0;">Mineral Processing</li>
+            <li style="padding-top:0.5rem;">Sales &amp; Business Development</li>
+          </ul>
+        </div>
+        <div style="background:var(--panel); border:1px solid var(--border); padding:2rem; position:relative; overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),transparent);"></div>
+          <div class="section-label" style="margin-bottom:0.5rem;">What We Offer</div>
+          <ul style="list-style:none; font-size:0.88rem; color:var(--muted); line-height:2.2;">
+            <li style="border-bottom:1px solid var(--border); padding-bottom:0.5rem;">Technical specialisation in mining chemicals</li>
+            <li style="border-bottom:1px solid var(--border); padding:0.5rem 0;">Field exposure across mineral operations</li>
+            <li style="border-bottom:1px solid var(--border); padding:0.5rem 0;">Collaborative, small-team environment</li>
+            <li style="border-bottom:1px solid var(--border); padding:0.5rem 0;">Direct client impact from day one</li>
+            <li style="padding-top:0.5rem;">Growth with an expanding specialist supplier</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Current openings -->
+      <div class="careers-empty">
+        <h3>No open positions right now</h3>
+        <p style="margin-bottom:1.25rem;">
+          We don't have specific vacancies listed at the moment, but we're always
+          interested in connecting with experienced process engineers, chemists,
+          and field technical service professionals.
+        </p>
+        <p>
+          Send your CV to
+          <a href="mailto:anpchimiques@gmail.com" style="color:var(--teal);">anpchimiques@gmail.com</a>
+          — we'll reach out when a relevant role opens up.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">&copy; 2025 ANP Chimiques. All rights reserved.</span>
+      <ul class="footer-links">
+        <li><a href="/pages/products.html">Products</a></li>
+        <li><a href="/pages/contact.html">Contact</a></li>
+        <li><a href="/pages/careers.html">Careers</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { updateNavAuth, logout, initHamburger } from '/js/supabase.js';
+    updateNavAuth();
+    initHamburger();
+    document.getElementById('nav-logout')?.addEventListener('click', logout);
+  </script>
+</body>
+</html>

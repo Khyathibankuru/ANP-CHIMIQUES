@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — ANP Chimiques</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="/index.html" class="navbar-brand">
+      ANP <span style="color:var(--teal)">CHIMIQUES</span>
+    </a>
+    <ul class="navbar-links" id="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/products.html" class="active">Products</a></li>
+      <li><a href="/pages/gallery.html">Gallery</a></li>
+      <li><a href="/pages/careers.html">Careers</a></li>
+      <li><a href="/pages/contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar-auth" id="nav-auth">
+      <span id="nav-user" style="font-size:0.8rem;color:var(--muted);display:none;"></span>
+      <a href="/pages/login.html"  id="nav-login"  class="btn btn-outline">Login</a>
+      <a href="/pages/signup.html" id="nav-signup" class="btn btn-primary">Sign Up</a>
+      <button id="nav-logout" class="btn btn-outline" style="display:none;">Logout</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="page-hero-inner">
+        <div class="section-label">What We Supply</div>
+        <h1>PRODUCTS</h1>
+        <p>Process chemicals for mineral operations, water treatment, and agglomeration.</p>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <section class="section">
+      <div id="login-notice" style="display:none; margin-bottom:1.5rem; padding:1rem 1.25rem; background:rgba(45,212,191,0.06); border:1px solid var(--teal-dim); border-radius:2px; font-size:0.88rem; color:var(--muted);">
+        🔒 <a href="/pages/login.html" style="color:var(--teal);">Log in</a> or
+        <a href="/pages/signup.html" style="color:var(--teal);">sign up</a>
+        to view full technical details, dosage guidance, and packaging options for each product.
+      </div>
+
+      <div id="products-container">
+        <div class="loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT STRIP -->
+    <div class="contact-strip">
+      <div class="contact-strip-inner">
+        <div>
+          <p style="font-size:0.9rem; color:var(--muted);">Need a specific grade, formulation, or bulk volume?</p>
+          <p style="font-size:1rem; color:var(--white); font-weight:500; margin-top:0.25rem;">Get in touch — we'll match the right product to your process.</p>
+        </div>
+        <a href="/pages/contact.html" class="btn btn-primary">Send an Enquiry</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">&copy; 2025 ANP Chimiques. All rights reserved.</span>
+      <ul class="footer-links">
+        <li><a href="/pages/products.html">Products</a></li>
+        <li><a href="/pages/contact.html">Contact</a></li>
+        <li><a href="/pages/careers.html">Careers</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { supabase, getUser, updateNavAuth, logout, initHamburger } from '/js/supabase.js';
+
+    updateNavAuth();
+    initHamburger();
+    document.getElementById('nav-logout')?.addEventListener('click', logout);
+
+    async function loadProducts() {
+      const user = await getUser();
+      const container = document.getElementById('products-container');
+      const notice    = document.getElementById('login-notice');
+
+      if (!user) notice.style.display = 'block';
+
+      const { data: products, error } = await supabase
+        .from('products')
+        .select('*')
+        .eq('active', true)
+        .order('created_at', { ascending: true });
+
+      if (error || !products?.length) {
+        container.innerHTML = `<p style="color:var(--muted)">Unable to load products. Please try again later.</p>`;
+        return;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'product-grid';
+
+      products.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+
+        const memberSection = user
+          ? `<div class="member-detail">${p.member_description || ''}</div>`
+          : `<div class="lock-notice">
+               🔒 <a href="/pages/login.html">Log in</a> to view technical grades, dosage guidance &amp; packaging options.
+             </div>`;
+
+        card.innerHTML = `
+          <span class="product-tag">Product</span>
+          <h3>${p.category}</h3>
+          <p>${p.public_description}</p>
+          ${memberSection}
+        `;
+        grid.appendChild(card);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(grid);
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>

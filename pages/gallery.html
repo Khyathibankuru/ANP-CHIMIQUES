@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — ANP Chimiques</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .gallery-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 260px;
+      gap: 2px;
+      background: var(--border);
+      margin-top: 2.5rem;
+    }
+
+    .gallery-wrap .g-item {
+      background: var(--panel);
+      overflow: hidden;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .gallery-wrap .g-item:first-child { grid-column: span 2; }
+    .gallery-wrap .g-item:nth-child(4) { grid-column: span 2; }
+
+    .g-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+      transition: opacity 0.3s, transform 0.4s;
+    }
+
+    .g-item:hover img { opacity: 1; transform: scale(1.04); }
+
+    .g-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .g-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.75rem;
+      color: var(--border);
+    }
+
+    .g-placeholder svg { opacity: 0.4; }
+    .g-placeholder span {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .gallery-wrap {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 180px;
+      }
+      .gallery-wrap .g-item:first-child,
+      .gallery-wrap .g-item:nth-child(4) { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="/index.html" class="navbar-brand">
+      ANP <span style="color:var(--teal)">CHIMIQUES</span>
+    </a>
+    <ul class="navbar-links" id="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/products.html">Products</a></li>
+      <li><a href="/pages/gallery.html" class="active">Gallery</a></li>
+      <li><a href="/pages/careers.html">Careers</a></li>
+      <li><a href="/pages/contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar-auth" id="nav-auth">
+      <span id="nav-user" style="font-size:0.8rem;color:var(--muted);display:none;"></span>
+      <a href="/pages/login.html"  id="nav-login"  class="btn btn-outline">Login</a>
+      <a href="/pages/signup.html" id="nav-signup" class="btn btn-primary">Sign Up</a>
+      <button id="nav-logout" class="btn btn-outline" style="display:none;">Logout</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="page-hero-inner">
+        <div class="section-label">Our Operations</div>
+        <h1>GALLERY</h1>
+        <p>A look at the mineral processing and water treatment environments we serve.</p>
+      </div>
+    </div>
+
+    <section class="section">
+
+      <div class="gallery-wrap">
+
+        <!-- Placeholder tiles using SVG icons (replace src with real photos later) -->
+        <div class="g-item">
+          <div class="g-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Mineral Processing Operations</span>
+          </div>
+        </div>
+
+        <div class="g-item">
+          <div class="g-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Water Treatment Systems</span>
+          </div>
+        </div>
+
+        <div class="g-item">
+          <div class="g-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Chemical Dosing Equipment</span>
+          </div>
+        </div>
+
+        <div class="g-item">
+          <div class="g-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Tailings &amp; Dewatering</span>
+          </div>
+        </div>
+
+        <div class="g-item">
+          <div class="g-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Flotation Circuits</span>
+          </div>
+        </div>
+
+        <div class="g-item">
+          <div class="g-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>On-site Technical Support</span>
+          </div>
+        </div>
+
+      </div>
+
+      <p style="margin-top:1.5rem; font-size:0.82rem; color:var(--muted); text-align:center;">
+        Gallery images coming soon — <a href="/pages/contact.html">contact us</a> to discuss your plant requirements.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">&copy; 2025 ANP Chimiques. All rights reserved.</span>
+      <ul class="footer-links">
+        <li><a href="/pages/products.html">Products</a></li>
+        <li><a href="/pages/contact.html">Contact</a></li>
+        <li><a href="/pages/careers.html">Careers</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { updateNavAuth, logout, initHamburger } from '/js/supabase.js';
+    updateNavAuth();
+    initHamburger();
+    document.getElementById('nav-logout')?.addEventListener('click', logout);
+  </script>
+</body>
+</html>
